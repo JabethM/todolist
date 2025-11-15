@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
-import {Observable, of} from "rxjs";
-import {delay, map} from "rxjs/operators";
+import {BehaviorSubject, Observable, of} from "rxjs";
+import {delay, map, finalize} from "rxjs/operators";
 
 export interface Todo {
   id: number;
@@ -23,9 +23,16 @@ function removeFromMockData(id: number) {
   providedIn: 'root'
 })
 export class TodoService {
+  private loadingSubject = new BehaviorSubject<boolean>(false);
+  loading$ = this.loadingSubject.asObservable();
 
   getAll(): Observable<Todo[]> {
-    return of(undefined).pipe(delay(2_000), map(() => mockData));
+    this.loadingSubject.next(true);
+    
+    return of(undefined).pipe(
+      delay(2_000), 
+      map(() => mockData), 
+      finalize(()=> this.loadingSubject.next(false)));
   }
 
   remove(id: number): Observable<void> {
