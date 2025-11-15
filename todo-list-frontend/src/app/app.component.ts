@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Todo, TodoService} from "./todo.service";
 import {Observable} from "rxjs";
 
@@ -11,21 +11,28 @@ import {Observable} from "rxjs";
       </h1>
     </div>
     <div class="list">
-      <label for="search">Search...</label>
-      <input id="search" type="text">
+      <app-search-bar (search)="onSearch($event)"></app-search-bar>
       <app-progress-bar *ngIf="loading$ | async"></app-progress-bar>
       <app-todo-item *ngFor="let todo of todos$ | async" [item]="todo"></app-todo-item>
     </div>
   `,
   styleUrls: ['app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit{
 
   readonly todos$: Observable<Todo[]>;
   readonly loading$ : Observable<boolean>;
 
-  constructor(todoService: TodoService) {
-    this.todos$ = todoService.getAll();
+  constructor(private todoService: TodoService) {
+    this.todos$ = todoService.todos$;
     this.loading$ = todoService.loading$;
+  }
+
+  ngOnInit(): void {
+    this.todoService.getAll().subscribe();
+  }
+  
+  onSearch(query: string) : void {
+    this.todoService.search(query).subscribe()
   }
 }
