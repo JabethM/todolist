@@ -20,7 +20,7 @@ import {Todo} from "../todo.service";
 export class TodoItemComponent {
 
   @Input() item!: Todo;
-  @Input() hasError = false;
+  @Input() hasError: boolean = false;
   @Output() remove = new EventEmitter<number>();
   
   onClick() : void {

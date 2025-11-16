@@ -11,7 +11,7 @@ import { debounceTime, distinctUntilChanged, map, takeUntil } from 'rxjs/operato
   styleUrls: ['search-bar.component.scss']
 })
 export class SearchBarComponent implements OnInit, OnDestroy {
-  @Output() search = new EventEmitter();
+  @Output() search = new EventEmitter<string>();
 
   searchControl = new FormControl('');
   private destroy$ = new Subject<void>();
