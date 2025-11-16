@@ -4,13 +4,20 @@
   padding: 12px 0 12px 12px;
   margin-top: 12px;
   border-radius: 6px;
+  cursor: pointer;
+}
+
+:host:hover {
+  opacity: 50%;
+}
+:host.error {
+  border:  1px solid red;
 }
 
 .task-indicator {
   display: inline-block;
   width: calc(100% - 37px);
 }
-
 .priority-indicator {
   display: inline-block;
   width: 12px;

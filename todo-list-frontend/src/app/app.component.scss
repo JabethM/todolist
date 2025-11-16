@@ -7,9 +7,10 @@
   margin: auto;
 }
 
-input[type=text] {
-  width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0 0;
-  box-sizing: border-box;
+p.error{
+  margin: 0px;
+  font-size: small;
+  color: red;
+  font-style: italic;
+  text-align: center;
 }

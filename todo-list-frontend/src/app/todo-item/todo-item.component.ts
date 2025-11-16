@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, Output, EventEmitter} from '@angular/core';
 import {Todo} from "../todo.service";
 
 @Component({
@@ -11,11 +11,21 @@ import {Todo} from "../todo.service";
         {{ item.priority }}
       </div>
   `,
+  host:{
+    '(click)': 'onClick()',
+    '[class.error]':'hasError'
+  },
   styleUrls: ['todo-item.component.scss']
 })
 export class TodoItemComponent {
 
   @Input() item!: Todo;
+  @Input() hasError = false;
+  @Output() remove = new EventEmitter<number>();
+  
+  onClick() : void {
+    this.remove.emit(this.item.id);
+  }
 
   get color() {
     switch (this.item.priority) {

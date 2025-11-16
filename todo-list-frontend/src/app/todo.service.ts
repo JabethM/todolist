@@ -63,14 +63,17 @@ export class TodoService {
   }
 
   remove(id: number): Observable<void> {
+    this.loadingSubject.next(true);
     return new Observable<void>(observer => {
       setTimeout(() => {
         if (Math.random() < .8) {
           removeFromMockData(id);
+          this.todosSubject.next(mockData);
           observer.next();
         } else {
           observer.error('Failed');
         }
+        this.loadingSubject.next(false)
         observer.complete();
       }, 2_000)
     })
